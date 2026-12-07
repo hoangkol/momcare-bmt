@@ -26,20 +26,7 @@
     });
   });
 
-  // 2. Hero dashboard tab switching
-  const dashTabs = document.querySelectorAll(".dash-tab");
-  const dashPanels = document.querySelectorAll(".dash-panel");
-  dashTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      dashTabs.forEach((b) => b.classList.remove("active"));
-      dashPanels.forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      const target = document.getElementById("tab-" + btn.dataset.tab);
-      if (target) target.classList.add("active");
-    });
-  });
-
-  // 3. Package selection buttons -> scroll to booking form and select option
+  // 2. Package selection buttons -> scroll to booking form and select option
   const pkgSelect = document.getElementById("pkgSelect");
   document.querySelectorAll(".select-pkg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -264,7 +251,7 @@
 
       const randId = Math.floor(1000 + Math.random() * 9000);
       modalCode.textContent = `MC-2026-${randId}`;
-      modalSummary.innerHTML = `Cảm ơn chị <strong>${name}</strong> (${phone}). Trung tâm MOMCARE đã giữ phòng chăm sóc cho <strong>${pkg}</strong> vào khung giờ <strong>${slot}</strong> ngày <strong>${date}</strong> tại 128 Lý Thường Kiệt, TP. Buôn Ma Thuột.`;
+      modalSummary.innerHTML = `Cảm ơn chị <strong>${name}</strong> (${phone}). Trung tâm MOMCARE đã giữ phòng chăm sóc cho <strong>${pkg}</strong> vào khung giờ <strong>${slot}</strong> ngày <strong>${date}</strong> tại Trung tâm MOMCARE (Đường Mai Thị Lựu, Phường Ea Kao, Tỉnh Đắk Lắk).`;
       bookingModal.hidden = false;
     });
   }
