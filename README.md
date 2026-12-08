@@ -7,7 +7,7 @@ Website chính thức phục vụ **Đề án Học phần Khởi nghiệp** c�
 - **Địa chỉ Trung tâm:** Đường Mai Thị Lựu, Phường Ea Kao, Tỉnh Đắk Lắk (khu vực TP. Buôn Ma Thuột)
 
 ## Các tính năng & thông số đồng bộ với Đề án
-1. **Quy mô Trung tâm 3 tầng (~650 m², 08 khu chức năng, 10 phòng lưu trú khép kín):** Chăm sóc mẹ và bé chuẩn vô khuẩn **100% tập trung tại Trung tâm** (bỏ hoàn toàn dịch vụ tại nhà và không thực hiện thông tắc tia sữa tự phát).
+1. **Quy mô Trung tâm 3 tầng (~650 m², 08 khu chức năng, 10 phòng lưu trú khép kín):** Chăm sóc mẹ và bé chuẩn vô khuẩn **100% tập trung tại Trung tâm** theo nguyên tắc chăm sóc hỗ trợ không xâm lấn.
 2. **Đội ngũ 22 nhân sự vận hành 24/7:** Gồm **04 Bác sĩ Sản – Nhi** (02 cơ hữu + 02 hợp tác luân phiên), 09 Điều dưỡng/Nữ hộ sinh chia 3 ca trực, 02 KTV phục hồi tại trung tâm, 02 Đầu bếp/Phụ bếp dinh dưỡng 1 chiều (4 bữa/ngày), 02 Lễ tân/CSKH, 02 Tạp vụ/Giặt sấy và 01 Quản lý vận hành.
 3. **Sơ đồ mặt bằng 8 khu & Phối cảnh đề xuất:** Trực quan hóa mặt bằng 3 tầng (Khu 1–8) và phối cảnh kiến trúc – nội thất boutique y khoa.
 4. **Danh mục 07 gói dịch vụ minh bạch tại Trung tâm:**
