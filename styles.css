@@ -131,8 +131,8 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 13.5px;
+  gap: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--slate);
 }
@@ -448,6 +448,142 @@ a {
 
 .gallery-card:hover .gallery-thumb img {
   transform: scale(1.03);
+}
+
+/* 8 Zones Grid & Floorplan Showcase */
+.zones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.zone-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.zone-card.highlight {
+  border-color: var(--teal);
+  background: linear-gradient(180deg, #effcf9 0%, #ffffff 55%);
+}
+
+.zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.zone-code {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--teal-dark);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.zone-meta {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.zone-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.zone-card p {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--slate);
+  line-height: 1.45;
+}
+
+.floorplan-note {
+  background: var(--mint-bg);
+  border: 1px solid #cce7e3;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  color: var(--teal-dark);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.floorplan-showcase {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.floorplan-showcase img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.gallery-grid.gallery-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.pkg-group-title {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.pricing-grid.pricing-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.featured-ribbon.teal-ribbon {
+  background: var(--teal);
+}
+
+.ops-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.ops-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.ops-item strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.ops-item span {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+  line-height: 1.35;
 }
 
 .gallery-body {
@@ -1240,28 +1376,7 @@ section[id], footer[id] {
   margin-bottom: 18px;
 }
 
-@media (max-width: 1080px) {
-  .hero-grid,
-  .booking-grid,
-  .epds-layout,
-  .redflag-grid {
-    grid-template-columns: 1fr;
-  }
-  .pricing-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .steps-row,
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .pillars-grid,
-  .gallery-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 780px) {
+@media (max-width: 1200px) {
   .nav-links,
   .phone-pill {
     display: none;
@@ -1281,10 +1396,41 @@ section[id], footer[id] {
   .menu-toggle {
     display: flex;
   }
-  .trust-metrics,
+}
+
+@media (max-width: 1080px) {
+  .hero-grid,
+  .booking-grid,
+  .epds-layout,
+  .redflag-grid {
+    grid-template-columns: 1fr;
+  }
+  .zones-grid,
   .pricing-grid,
+  .pricing-grid.pricing-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .steps-row,
   .team-grid,
+  .ops-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pillars-grid,
+  .gallery-grid,
+  .gallery-grid.gallery-4,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .trust-metrics,
+  .zones-grid,
+  .pricing-grid,
+  .pricing-grid.pricing-grid-3,
+  .steps-row,
+  .team-grid,
+  .ops-strip,
   .form-row,
   .epds-options {
     grid-template-columns: 1fr;

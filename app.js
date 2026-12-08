@@ -1,5 +1,14 @@
 // MOMCARE Website Interactive Scripts
 (function () {
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   // 1. Mobile navigation toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
@@ -26,7 +35,7 @@
     });
   });
 
-  // 2. Package selection buttons -> scroll to booking form and select option
+  // 2. Package selection buttons -> scroll to booking form and select matching option
   const pkgSelect = document.getElementById("pkgSelect");
   document.querySelectorAll(".select-pkg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -40,11 +49,13 @@
     });
   });
 
-  // Set default booking date to tomorrow
+  // 3. Set default booking date to tomorrow (and minimum date to today)
   const visitDate = document.getElementById("visitDate");
   if (visitDate) {
-    const tmr = new Date();
+    const today = new Date();
+    const tmr = new Date(today);
     tmr.setDate(tmr.getDate() + 1);
+    visitDate.min = today.toISOString().split("T")[0];
     visitDate.value = tmr.toISOString().split("T")[0];
   }
 
@@ -153,9 +164,9 @@
         <div class="epds-options">
           ${item.opts
             .map(
-              (opt, oIdx) => `
+              (opt) => `
             <label class="epds-opt">
-              <input type="radio" name="epds_q_${idx}" value="${opt.score}" ${oIdx === 0 ? "" : ""} />
+              <input type="radio" name="epds_q_${idx}" value="${opt.score}" />
               <span>${opt.text}</span>
             </label>
           `
@@ -197,24 +208,24 @@
 
       if (total >= 13 || q10Score > 0) {
         resultCard.classList.add("level-danger");
-        statusTitle.textContent = "Cảnh báo đỏ: Cần thăm khám chuyên khoa";
+        statusTitle.textContent = "Cảnh báo đỏ: Cần hội chẩn chuyên khoa";
         statusDesc.innerHTML =
-          "Điểm sàng lọc ở ngưỡng nguy cơ cao hoặc có dấu hiệu cần hỗ trợ tâm lý ngay. Điều dưỡng MOMCARE sẽ kết nối gia đình với <strong>Bác sĩ chuyên khoa / BVĐK vùng Tây Nguyên</strong>.";
-        actionBtn.textContent = "Gọi Hotline khẩn: 0945 868 229";
+          "Điểm sàng lọc ở ngưỡng nguy cơ cao hoặc có dấu hiệu cần hỗ trợ tâm lý ngay. Đội ngũ <strong>04 Bác sĩ Sản–Nhi MOMCARE</strong> sẽ hội chẩn và kết nối chuyển tuyến <strong>BVĐK vùng Tây Nguyên</strong>.";
+        actionBtn.textContent = "Gọi Hotline khẩn 24/7: 0945 868 229";
         actionBtn.href = "tel:0945868229";
       } else if (total >= 10) {
         resultCard.classList.add("level-warn");
         statusTitle.textContent = "Mức độ Cần quan tâm (10 – 12 điểm)";
         statusDesc.textContent =
-          "Mẹ có dấu hiệu căng thẳng tâm lý sau sinh mức độ nhẹ–trung bình. Khuyến nghị đặt lịch chăm sóc thư giãn tại Trung tâm và sàng lọc lại sau 7–14 ngày.";
-        actionBtn.textContent = "Đặt lịch tư vấn tại Trung tâm";
+          "Mẹ có dấu hiệu căng thẳng tâm lý sau sinh mức độ nhẹ–trung bình. Khuyến nghị đặt lịch tham vấn tâm lý tại Khu 4 Trung tâm MOMCARE và sàng lọc lại sau 7–14 ngày.";
+        actionBtn.textContent = "Đặt lịch tư vấn tại Khu 4";
         actionBtn.href = "#dat-lich";
       } else {
         resultCard.classList.add("level-ok");
         statusTitle.textContent = "Trạng thái tâm lý ổn định (0 – 9 điểm)";
         statusDesc.textContent =
-          "Sức khỏe tinh thần của mẹ hiện ở ngưỡng an toàn. Mẹ tiếp tục nghỉ ngơi khoa học và làm lại bài test EPDS vào tuần 2 và tuần 6 sau sinh.";
-        actionBtn.textContent = "Đặt lịch chăm sóc tại Trung tâm";
+          "Sức khỏe tinh thần của mẹ hiện ở ngưỡng an toàn. Mẹ tiếp tục nghỉ ngơi khoa học tại Trung tâm và làm lại bài test EPDS vào tuần 2 và tuần 6 sau sinh.";
+        actionBtn.textContent = "Đặt phòng / Lịch tại Trung tâm";
         actionBtn.href = "#dat-lich";
       }
     });
@@ -228,7 +239,7 @@
       statusTitle.textContent = "Chưa thực hiện đánh giá";
       statusDesc.innerHTML =
         'Mẹ hãy chọn phương án phù hợp nhất ở 10 câu hỏi bên cạnh và nhấn <strong>"Tính điểm sàng lọc EPDS"</strong> để nhận tư vấn phân tầng.';
-      actionBtn.textContent = "Đặt lịch tư vấn tại Trung tâm";
+      actionBtn.textContent = "Đặt lịch tư vấn tại Khu 4";
       actionBtn.href = "#dat-lich";
     });
   }
@@ -243,25 +254,37 @@
   if (bookingForm && bookingModal) {
     bookingForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("momName").value.trim();
-      const phone = document.getElementById("momPhone").value.trim();
-      const pkg = document.getElementById("pkgSelect").value;
-      const date = document.getElementById("visitDate").value;
-      const slot = document.getElementById("visitSlot").value;
+      const nameRaw = document.getElementById("momName").value.trim();
+      const phoneRaw = document.getElementById("momPhone").value.trim();
+      const pkgRaw = document.getElementById("pkgSelect").value;
+      const dateRaw = document.getElementById("visitDate").value;
+      const slotRaw = document.getElementById("visitSlot").value;
+
+      const digitsOnly = phoneRaw.replace(/\D/g, "");
+      if (digitsOnly.length < 9 || digitsOnly.length > 12) {
+        alert("Vui lòng nhập số điện thoại hợp lệ (9–12 chữ số) để Lễ tân Khu 1 liên hệ xác nhận.");
+        document.getElementById("momPhone").focus();
+        return;
+      }
 
       const randId = Math.floor(1000 + Math.random() * 9000);
       modalCode.textContent = `MC-2026-${randId}`;
-      modalSummary.innerHTML = `Cảm ơn chị <strong>${name}</strong> (${phone}). Trung tâm MOMCARE đã giữ phòng chăm sóc cho <strong>${pkg}</strong> vào khung giờ <strong>${slot}</strong> ngày <strong>${date}</strong> tại Trung tâm MOMCARE (Đường Mai Thị Lựu, Phường Ea Kao, Tỉnh Đắk Lắk).`;
+      modalSummary.innerHTML = `Cảm ơn chị <strong>${escapeHtml(nameRaw)}</strong> (${escapeHtml(phoneRaw)}). Trung tâm MOMCARE (~650 m², 8 khu) đã tiếp nhận yêu cầu cho <strong>${escapeHtml(pkgRaw)}</strong> vào khung giờ <strong>${escapeHtml(slotRaw)}</strong> ngày <strong>${escapeHtml(dateRaw)}</strong> tại Đường Mai Thị Lựu, Phường Ea Kao, Tỉnh Đắk Lắk.`;
       bookingModal.hidden = false;
     });
   }
 
+  function closeModal() {
+    if (bookingModal) bookingModal.hidden = true;
+  }
+
   if (closeModalBtn && bookingModal) {
-    closeModalBtn.addEventListener("click", () => {
-      bookingModal.hidden = true;
-    });
+    closeModalBtn.addEventListener("click", closeModal);
     bookingModal.addEventListener("click", (e) => {
-      if (e.target === bookingModal) bookingModal.hidden = true;
+      if (e.target === bookingModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !bookingModal.hidden) closeModal();
     });
   }
 })();
